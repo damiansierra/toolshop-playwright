@@ -30,10 +30,10 @@ using Playwright and TypeScript.
 
 ## Project Status
 
-**In development — Stage 01: Environment setup, Git and GitHub.**
+**In development**
 
-The project is being developed incrementally, with each stage
-introducing new capabilities and engineering practices.
+- Completed: Stage 01 — Environment setup, Git and GitHub.
+- Next: Stage 02 — Playwright and TypeScript initialization.
 
 ## Documentation
 
