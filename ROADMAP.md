@@ -15,11 +15,15 @@ scalable architecture, containerization and continuous integration.
 | Playwright | UI and API automation |
 | TypeScript | Programming language |
 | Node.js | Runtime environment |
+| npm | Package management |
 | Git & GitHub | Version control |
 | Docker | Containerization |
 | Docker Compose | Service orchestration |
-| Jenkins | Continuous integration |
-| Allure Report | Test reporting |
+| GitHub Actions | Pull Request validation and smoke testing |
+| Dependabot | Automated dependency update proposals |
+| Jenkins | Continuous integration and regression testing |
+| Playwright HTML Report | Native test reporting |
+| Allure Report | Advanced test reporting |
 | MySQL / MariaDB | Database validation (to be confirmed) |
 | ESLint & Prettier | Code quality |
 | Kubernetes | Container orchestration |
@@ -29,7 +33,9 @@ scalable architecture, containerization and continuous integration.
 - Use TypeScript with strict type checking.
 - Implement the Page Object Model (POM).
 - Separate UI, API and database access layers.
+- Use reusable components for shared UI elements.
 - Use fixtures for dependency injection and test setup.
+- Use models to represent application data.
 - Use builders for test data generation.
 - Use the Data Access Object (DAO) pattern for database operations.
 - Keep tests independent and isolated.
@@ -37,13 +43,15 @@ scalable architecture, containerization and continuous integration.
 - Keep credentials and sensitive information outside version control.
 - Support local, containerized and CI execution.
 - Keep the framework independent of the IDE.
+- Prefer user-facing locators and web-first assertions.
+- Avoid fixed waits and unnecessary abstractions.
 
 ## Project Roadmap
 
 | Stage | Description | Status |
 |---|---|---|
 | 01 | Environment setup, Git and GitHub | Completed |
-| 02 | Playwright and TypeScript initialization | Pending |
+| 02 | Playwright and TypeScript initialization | Completed |
 | 03 | Framework architecture and coding standards | Pending |
 | 04 | Docker installation and fundamentals | Pending |
 | 05 | Framework containerization | Pending |
@@ -52,19 +60,54 @@ scalable architecture, containerization and continuous integration.
 | 08 | UI automation, pages, components and fixtures | Pending |
 | 09 | Database access, DAO, data management and isolation | Pending |
 | 10 | Environment configuration, parallelism and reporting | Pending |
-| 11 | Jenkins installation and configuration with Docker | Pending |
-| 12 | Jenkins pipelines and automated execution | Pending |
-| 13 | Remote and distributed execution | Pending |
-| 14 | Security, documentation and portfolio preparation | Pending |
-| 15 | Kubernetes integration and dynamic Jenkins agents | Pending |
+| 11 | GitHub Actions, Pull Request validation and Dependabot | Pending |
+| 12 | Jenkins installation and configuration with Docker | Pending |
+| 13 | Jenkins pipelines and automated execution | Pending |
+| 14 | Remote and distributed execution | Pending |
+| 15 | Security, documentation and portfolio preparation | Pending |
+| 16 | Kubernetes integration and dynamic Jenkins agents | Pending |
 
 ## Execution Strategies
 
 - Local execution with a visible browser or in headless mode.
+- Cross-browser execution using Chromium, Firefox and WebKit.
 - Containerized execution using Docker.
-- Automated execution through Jenkins.
+- Pull Request validation using GitHub Actions.
+- Automated regression testing through Jenkins.
 - Distributed execution using remote agents.
 - Dynamic execution using Kubernetes pods.
+
+## Dependency Management Strategy
+
+- Use a supported Node.js LTS version.
+- Pin direct development dependencies to exact versions.
+- Keep `package-lock.json` under version control.
+- Use `npm ci` for reproducible installations.
+- Review dependency updates and release notes regularly.
+- Validate updates in dedicated branches.
+- Keep Playwright and its browser binaries aligned.
+- Keep the Playwright Docker image version aligned with the project.
+- Use Dependabot to automate dependency update proposals.
+- Validate updates through continuous integration.
+- Revert incompatible updates when necessary.
+
+## Continuous Integration Strategy
+
+### GitHub Actions
+
+- Validate Pull Requests.
+- Run static type checks and code quality checks.
+- Execute smoke tests.
+- Publish test reports and failure artifacts.
+- Validate dependency update proposals.
+
+### Jenkins
+
+- Execute automated regression suites.
+- Run tests in containerized environments.
+- Support scheduled and parameterized execution.
+- Publish test reports and execution artifacts.
+- Support distributed execution through build agents.
 
 ## Development Conventions
 
@@ -186,7 +229,8 @@ Examples:
 - test(stage-07): add product API tests
 - test(stage-08): add login UI tests
 - feat(stage-09): implement user DAO
-- ci(stage-12): configure Jenkins pipeline
+- ci(stage-11): configure GitHub Actions
+- ci(stage-13): configure Jenkins pipeline
 
 ### Pull Request Guidelines
 
