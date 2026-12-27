@@ -1,6 +1,6 @@
 # Toolshop Playwright
 
-A test automation project for [Practice Software Testing](https://practicesoftwaretesting.com/),
+A test automation framework for [Practice Software Testing](https://practicesoftwaretesting.com/),
 designed to demonstrate maintainable, scalable and reliable automated testing
 using Playwright and TypeScript.
 
@@ -11,25 +11,27 @@ using Playwright and TypeScript.
 - Validate data persistence using the Data Access Object (DAO) pattern.
 - Ensure test isolation and consistent test data management.
 - Enable reproducible execution across different environments.
+- Maintain consistent coding standards through automated quality checks.
 - Integrate automated testing into continuous integration pipelines.
 - Provide actionable test reports for failure analysis.
 
 ## Technology Stack
 
-| Category | Technology | Status |
-|---|---|---|
-| Test Automation | Playwright | Implemented |
-| Programming Language | TypeScript | Implemented |
-| Runtime | Node.js 26 LTS | Implemented |
-| Package Management | npm | Implemented |
-| Reporting | Playwright HTML Report | Implemented |
-| Code Quality | ESLint, Prettier | Planned |
-| Database | MySQL or MariaDB (to be confirmed) | Planned |
-| Containerization | Docker, Docker Compose | Planned |
-| Continuous Integration | GitHub Actions, Jenkins | Planned |
-| Dependency Management | Dependabot | Planned |
-| Advanced Reporting | Allure Report | Planned |
-| Container Orchestration | Kubernetes | Planned |
+| Category                | Technology                         | Status      |
+| ----------------------- | ---------------------------------- | ----------- |
+| Test Automation         | Playwright                         | Implemented |
+| Programming Language    | TypeScript                         | Implemented |
+| Runtime                 | Node.js 26 LTS                     | Implemented |
+| Package Management      | npm                                | Implemented |
+| Reporting               | Playwright HTML Report             | Implemented |
+| Code Quality            | Biome                              | Implemented |
+| Editor Consistency      | EditorConfig                       | Implemented |
+| Database                | MySQL or MariaDB (to be confirmed) | Planned     |
+| Containerization        | Docker, Docker Compose             | Planned     |
+| Continuous Integration  | GitHub Actions, Jenkins            | Planned     |
+| Dependency Management   | Dependabot                         | Planned     |
+| Advanced Reporting      | Allure Report                      | Planned     |
+| Container Orchestration | Kubernetes                         | Planned     |
 
 ## Prerequisites
 
@@ -69,14 +71,13 @@ npx playwright install
 
 ### Available Commands
 
-| Command | Description |
-|---|---|
-| `npm test` | Run all tests in headless mode |
-| `npm run test:headed` | Run tests with visible browsers |
-| `npm run test:debug` | Run tests in debug mode |
-| `npm run test:ui-mode` | Open Playwright UI Mode |
-| `npm run typecheck` | Validate TypeScript types |
-| `npm run report` | Open the latest HTML report |
+| Command                | Description                     |
+| ---------------------- | ------------------------------- |
+| `npm test`             | Run all tests in headless mode  |
+| `npm run test:headed`  | Run tests with visible browsers |
+| `npm run test:debug`   | Run tests in debug mode         |
+| `npm run test:ui-mode` | Open Playwright UI Mode         |
+| `npm run report`       | Open the latest HTML report     |
 
 ### Execution Examples
 
@@ -110,6 +111,29 @@ List available tests without executing them:
 npx playwright test --list
 ```
 
+## Code Quality
+
+The project uses [Biome](https://biomejs.dev/) for linting, formatting
+and import organization, together with TypeScript for static type checking.
+
+| Command             | Description                                       |
+| ------------------- | ------------------------------------------------- |
+| `npm run lint`      | Run linting checks                                |
+| `npm run format`    | Apply code formatting                             |
+| `npm run check`     | Check linting, formatting and import organization |
+| `npm run check:fix` | Apply formatting and safe automatic fixes         |
+| `npm run typecheck` | Validate TypeScript types                         |
+| `npm run quality`   | Run all static quality checks                     |
+
+Run static quality checks and the complete test suite before committing:
+
+```bash
+npm run quality && npm test
+```
+
+For coding conventions, Playwright best practices and optional IDE
+integration, see the [Coding Standards](./docs/coding-standards.md).
+
 ## Supported Browsers
 
 - Chromium
@@ -124,14 +148,14 @@ framework version.
 The current configuration supports parallel execution and different
 execution settings for local and CI environments.
 
-| Setting | Local | CI |
-|---|---|---|
-| Retries | 0 | 2 |
-| Workers | Automatic | 1 |
-| Fully parallel | Enabled | Enabled |
-| Forbid focused tests | Disabled | Enabled |
-| Test timeout | 30 seconds | 30 seconds |
-| Assertion timeout | 5 seconds | 5 seconds |
+| Setting              | Local      | CI         |
+| -------------------- | ---------- | ---------- |
+| Retries              | 0          | 2          |
+| Workers              | Automatic  | 1          |
+| Fully parallel       | Enabled    | Enabled    |
+| Forbid focused tests | Disabled   | Enabled    |
+| Test timeout         | 30 seconds | 30 seconds |
+| Assertion timeout    | 5 seconds  | 5 seconds  |
 
 CI settings are enabled when the `CI` environment variable contains
 a non-empty value.
@@ -144,21 +168,19 @@ Playwright generates an HTML report after test execution.
 npm run report
 ```
 
-The following artifacts are configured:
-
-| Artifact | Collection Strategy |
-|---|---|
-| HTML report | Always |
-| Screenshot | Only on failure |
-| Trace | Retain on failure |
-| Video | Disabled |
+| Artifact    | Collection Strategy |
+| ----------- | ------------------- |
+| HTML report | Always              |
+| Screenshot  | Only on failure     |
+| Trace       | Retain on failure   |
+| Video       | Disabled            |
 
 Generated artifacts are excluded from version control.
 
-| Directory | Purpose |
-|---|---|
-| `playwright-report/` | HTML reports |
-| `test-results/` | Test execution artifacts |
+| Directory            | Purpose                  |
+| -------------------- | ------------------------ |
+| `playwright-report/` | HTML reports             |
+| `test-results/`      | Test execution artifacts |
 
 ## Dependency Management
 
@@ -169,8 +191,8 @@ installations.
 - Use `npm ci` for clean installations.
 - Use `npm install` to add or update dependencies.
 - Use `npm outdated` to identify available updates.
-- Review release notes before upgrading dependencies.
-- Validate dependency updates through automated tests.
+- Review release notes and compatibility before upgrading dependencies.
+- Validate dependency updates through static checks and automated tests.
 - Install the corresponding browser binaries after upgrading Playwright.
 
 The project-level `.npmrc` configuration enables exact version saving
@@ -180,10 +202,15 @@ by default.
 
 ```text
 toolshop-playwright/
+├── docs/
+│   └── coding-standards.md
 ├── tests/
 │   └── home.spec.ts
+├── .editorconfig
+├── .gitattributes
 ├── .gitignore
 ├── .npmrc
+├── biome.json
 ├── package-lock.json
 ├── package.json
 ├── playwright.config.ts
@@ -194,8 +221,8 @@ toolshop-playwright/
 
 ## Current Test Coverage
 
-| Feature | Scenario |
-|---|---|
+| Feature   | Scenario                                      |
+| --------- | --------------------------------------------- |
 | Home page | Navigate to the login page from the home page |
 
 ## Project Status
@@ -204,11 +231,13 @@ toolshop-playwright/
 
 - Completed: Stage 01 — Environment setup, Git and GitHub.
 - Completed: Stage 02 — Playwright and TypeScript initialization.
-- Next: Stage 03 — Framework architecture and coding standards.
+- Completed: Stage 03 — Framework architecture and coding standards.
+- Next: Stage 04 — Docker installation and fundamentals.
 
 ## Documentation
 
 - [Project Roadmap and Architecture Decisions](./ROADMAP.md)
+- [Coding Standards and IDE Configuration](./docs/coding-standards.md)
 
 ## Author
 

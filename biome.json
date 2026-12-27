@@ -1,0 +1,35 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "formatter": {
+    "enabled": true,
+    "useEditorconfig": true,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always",
+      "trailingCommas": "all"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "domains": {
+      "playwright": "recommended"
+    },
+    "rules": {
+      "preset": "recommended",
+      "correctness": {
+        "noPlaywrightMissingAwait": "error"
+      },
+      "suspicious": {
+        "noPlaywrightWaitForTimeout": "error"
+      }
+    }
+  }
+}

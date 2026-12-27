@@ -16,10 +16,7 @@ export default defineConfig({
     timeout: 5_000,
   },
 
-  reporter: [
-    ['list'],
-    ['html', { open: 'never' }],
-  ],
+  reporter: [['list'], ['html', { open: 'never' }]],
 
   use: {
     baseURL: 'https://practicesoftwaretesting.com',
