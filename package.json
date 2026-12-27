@@ -18,10 +18,16 @@
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug",
     "test:ui-mode": "playwright test --ui",
+    "report": "playwright show-report",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check .",
+    "check:fix": "biome check --write .",
     "typecheck": "tsc --noEmit",
-    "report": "playwright show-report"
+    "quality": "npm run check && npm run typecheck"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.12",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "typescript": "7.1.2"
