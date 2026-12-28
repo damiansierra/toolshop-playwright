@@ -232,7 +232,8 @@ toolshop-playwright/
 - Completed: Stage 01 — Environment setup, Git and GitHub.
 - Completed: Stage 02 — Playwright and TypeScript initialization.
 - Completed: Stage 03 — Framework architecture and coding standards.
-- Next: Stage 04 — Docker installation and fundamentals.
+- Completed: Stage 04 — Docker installation and fundamentals.
+- Next: Stage 05 — Framework containerization.
 
 ## Documentation
 
