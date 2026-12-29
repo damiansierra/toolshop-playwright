@@ -19,6 +19,8 @@
     "test:debug": "playwright test --debug",
     "test:ui-mode": "playwright test --ui",
     "report": "playwright show-report",
+    "docker:build": "docker build -t toolshop-playwright .",
+    "docker:test": "docker run --rm --init --ipc=host -v ./playwright-report:/app/playwright-report -v ./test-results:/app/test-results toolshop-playwright",
     "lint": "biome lint .",
     "format": "biome format --write .",
     "check": "biome check .",

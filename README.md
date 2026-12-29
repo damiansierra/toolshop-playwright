@@ -26,8 +26,9 @@ using Playwright and TypeScript.
 | Reporting               | Playwright HTML Report             | Implemented |
 | Code Quality            | Biome                              | Implemented |
 | Editor Consistency      | EditorConfig                       | Implemented |
+| Containerization        | Docker                             | Implemented |
+| Local Deployment        | Docker Compose                     | Planned     |
 | Database                | MySQL or MariaDB (to be confirmed) | Planned     |
-| Containerization        | Docker, Docker Compose             | Planned     |
 | Continuous Integration  | GitHub Actions, Jenkins            | Planned     |
 | Dependency Management   | Dependabot                         | Planned     |
 | Advanced Reporting      | Allure Report                      | Planned     |
@@ -38,6 +39,7 @@ using Playwright and TypeScript.
 - Git
 - Node.js 26.x LTS
 - npm
+- Docker Engine 23 or later with Linux containers (for Docker execution)
 
 Verify the installed versions:
 
@@ -61,7 +63,7 @@ Install project dependencies:
 npm ci
 ```
 
-Install Playwright browsers:
+Install Playwright browsers for local test execution:
 
 ```bash
 npx playwright install
@@ -71,15 +73,17 @@ npx playwright install
 
 ### Available Commands
 
-| Command                | Description                     |
-| ---------------------- | ------------------------------- |
-| `npm test`             | Run all tests in headless mode  |
-| `npm run test:headed`  | Run tests with visible browsers |
-| `npm run test:debug`   | Run tests in debug mode         |
-| `npm run test:ui-mode` | Open Playwright UI Mode         |
-| `npm run report`       | Open the latest HTML report     |
+| Command                | Description                                  |
+| ---------------------- | -------------------------------------------- |
+| `npm test`             | Run all tests locally in headless mode       |
+| `npm run test:headed`  | Run tests with visible browsers              |
+| `npm run test:debug`   | Run tests in debug mode                      |
+| `npm run test:ui-mode` | Open Playwright UI Mode                      |
+| `npm run report`       | Open the latest HTML report                  |
+| `npm run docker:build` | Build the Docker image                       |
+| `npm run docker:test`  | Run Chromium tests in Docker with bind mounts |
 
-### Execution Examples
+### Local Execution Examples
 
 Run tests in Chromium:
 
@@ -111,19 +115,58 @@ List available tests without executing them:
 npx playwright test --list
 ```
 
+### Docker Execution
+
+The Docker image uses Node.js 26 on Debian Slim and installs Chromium
+Headless Shell with its required system dependencies. Tests run as a
+non-root user.
+
+Ensure Docker is running before building the image:
+
+```bash
+npm run docker:build
+```
+
+Run the Chromium test suite:
+
+```bash
+npm run docker:test
+```
+
+Run a specific test file:
+
+```bash
+npm run docker:test -- npm test -- --project=chromium tests/home.spec.ts
+```
+
+Open the HTML report on the host:
+
+```bash
+npm run report
+```
+
+Rebuild the image after modifying tests, dependencies, configuration
+files or the Dockerfile.
+
+Reports and failure artifacts are persisted on the host through bind
+mounts and remain available after the container is removed.
+
+The Docker execution workflow has been validated on Windows with Docker
+Desktop using Linux containers.
+
 ## Code Quality
 
 The project uses [Biome](https://biomejs.dev/) for linting, formatting
 and import organization, together with TypeScript for static type checking.
 
-| Command             | Description                                       |
-| ------------------- | ------------------------------------------------- |
-| `npm run lint`      | Run linting checks                                |
-| `npm run format`    | Apply code formatting                             |
-| `npm run check`     | Check linting, formatting and import organization |
-| `npm run check:fix` | Apply formatting and safe automatic fixes         |
-| `npm run typecheck` | Validate TypeScript types                         |
-| `npm run quality`   | Run all static quality checks                     |
+| Command                | Description                                       |
+| ---------------------- | ------------------------------------------------- |
+| `npm run lint`         | Run linting checks                                |
+| `npm run format`       | Apply formatting                                  |
+| `npm run check`        | Check linting, formatting and import organization |
+| `npm run check:fix`    | Apply formatting and safe automatic fixes         |
+| `npm run typecheck`    | Validate TypeScript types                         |
+| `npm run quality`      | Run all static quality checks                     |
 
 Run static quality checks and the complete test suite before committing:
 
@@ -136,9 +179,11 @@ integration, see the [Coding Standards](./docs/coding-standards.md).
 
 ## Supported Browsers
 
-- Chromium
-- Firefox
-- WebKit
+| Browser  | Local | Docker |
+| -------- | ----- | ------ |
+| Chromium | Yes   | Yes    |
+| Firefox  | Yes   | No     |
+| WebKit   | Yes   | No     |
 
 Playwright manages the browser binaries required by the installed
 framework version.
@@ -182,6 +227,9 @@ Generated artifacts are excluded from version control.
 | `playwright-report/` | HTML reports             |
 | `test-results/`      | Test execution artifacts |
 
+Local and Docker executions share the same output directories.
+Each execution replaces the previous results.
+
 ## Dependency Management
 
 The project uses exact versions for direct development dependencies
@@ -206,11 +254,13 @@ toolshop-playwright/
 │   └── coding-standards.md
 ├── tests/
 │   └── home.spec.ts
+├── .dockerignore
 ├── .editorconfig
 ├── .gitattributes
 ├── .gitignore
 ├── .npmrc
 ├── biome.json
+├── Dockerfile
 ├── package-lock.json
 ├── package.json
 ├── playwright.config.ts
@@ -233,7 +283,8 @@ toolshop-playwright/
 - Completed: Stage 02 — Playwright and TypeScript initialization.
 - Completed: Stage 03 — Framework architecture and coding standards.
 - Completed: Stage 04 — Docker installation and fundamentals.
-- Next: Stage 05 — Framework containerization.
+- Completed: Stage 05 — Framework containerization.
+- Next: Stage 06 — Local Toolshop deployment with Docker Compose.
 
 ## Documentation
 
