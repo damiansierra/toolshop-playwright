@@ -1,0 +1,13 @@
+# Exclude everything by default
+**
+
+# Project dependencies
+!package.json
+!package-lock.json
+
+# Framework configuration
+!playwright.config.ts
+!tsconfig.json
+
+# Automated tests
+!tests/**/*.ts

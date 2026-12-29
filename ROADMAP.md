@@ -13,7 +13,7 @@ For installation, execution and available commands, see the [README](./README.md
 | 02    | Playwright and TypeScript initialization               | Completed |
 | 03    | Framework architecture and coding standards            | Completed |
 | 04    | Docker installation and fundamentals                   | Completed |
-| 05    | Framework containerization                             | Pending   |
+| 05    | Framework containerization                             | Completed |
 | 06    | Local Toolshop deployment with Docker Compose          | Pending   |
 | 07    | API automation, models and builders                    | Pending   |
 | 08    | UI automation, pages, components and fixtures          | Pending   |
