@@ -14,8 +14,8 @@ For installation, execution and available commands, see the [README](./README.md
 | 03    | Framework architecture and coding standards            | Completed |
 | 04    | Docker installation and fundamentals                   | Completed |
 | 05    | Framework containerization                             | Completed |
-| 06    | Local Toolshop deployment with Docker Compose          | Pending   |
-| 07    | API automation, models and builders                    | Pending   |
+| 06    | Local Toolshop deployment with Docker Compose          | Paused    |
+| 07    | API automation, models and builders                    | Completed |
 | 08    | UI automation, pages, components and fixtures          | Pending   |
 | 09    | Database access, DAO, data management and isolation    | Pending   |
 | 10    | Environment configuration, parallelism and reporting   | Pending   |
@@ -25,6 +25,9 @@ For installation, execution and available commands, see the [README](./README.md
 | 14    | Remote and distributed execution                       | Pending   |
 | 15    | Security, documentation and portfolio preparation      | Pending   |
 | 16    | Kubernetes integration and dynamic Jenkins agents      | Pending   |
+
+Stage 07 was completed against the public API while Stage 06 was paused.
+Resume Stage 06 next and verify the same scenarios against the local deployment.
 
 ## Architecture Decisions
 
@@ -48,6 +51,7 @@ Directories will be introduced incrementally during their corresponding stages.
 
 ```text
 lib/
+├── assertions/
 ├── builders/
 ├── components/
 ├── config/
@@ -71,6 +75,7 @@ tests/
 
 | Directory            | Responsibility                                  |
 | -------------------- | ----------------------------------------------- |
+| `lib/assertions/`    | Reusable response and contract assertions       |
 | `lib/builders/`      | Test data construction                          |
 | `lib/components/`    | Reusable UI components                          |
 | `lib/config/`        | Application and environment configuration       |
@@ -99,6 +104,9 @@ tests/
 ### Technical Decisions
 
 - Use TypeScript with strict type checking.
+- Run API tests once in a browser-independent project with its own base URL.
+- Inject `APIRequestContext` into API clients and return `APIResponse` for assertions.
+- Use test-scoped fixtures to isolate HTTP sessions and clean up temporary carts.
 - Implement the Page Object Model (POM) using reusable components.
 - Use Playwright fixtures for dependency management.
 - Use the Data Access Object (DAO) pattern for database operations.
