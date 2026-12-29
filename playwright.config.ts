@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 const isCI = !!process.env.CI;
 
 export default defineConfig({
-  testDir: './tests',
+  testDir: './tests/ui',
 
   fullyParallel: true,
   forbidOnly: isCI,
@@ -27,6 +27,16 @@ export default defineConfig({
   },
 
   projects: [
+    {
+      name: 'api',
+      testDir: './tests/api',
+      use: {
+        baseURL: 'https://api.practicesoftwaretesting.com',
+        extraHTTPHeaders: {
+          Accept: 'application/json',
+        },
+      },
+    },
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },

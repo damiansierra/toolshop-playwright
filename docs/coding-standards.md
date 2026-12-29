@@ -33,6 +33,7 @@ Use the `name.responsibility.ts` convention where applicable.
 | Model          | `user.model.ts`         |
 | Builder        | `user.builder.ts`       |
 | API client     | `products.api.ts`       |
+| Assertions     | `auth.assertions.ts`    |
 | DAO            | `user.dao.ts`           |
 | Configuration  | `environment.config.ts` |
 | Constants      | `roles.constants.ts`    |
@@ -109,8 +110,22 @@ expect(await loginButton.isVisible()).toBe(true);
 - Follow the Arrange, Act, Assert pattern when appropriate.
 - Keep tests independent of execution order.
 - Use deterministic test data and reliable cleanup mechanisms.
-- Use `test.step()` to describe meaningful stages of complex scenarios.
+- Describe every functional step in API and UI tests, including simple scenarios.
+- Prefer `test.step()` with a short English title. Otherwise, use a brief English comment.
 - Avoid committed focused tests and unjustified skipped tests.
+
+### API Testing
+
+- Keep HTTP calls in API clients and business expectations in tests.
+- Preserve API field names in request and response models.
+- Treat parsed JSON as `unknown` until runtime checks establish its shape.
+- Distinguish missing properties from properties that allow `null`.
+- Check the exact status when the contract specifies it, including negative cases.
+- Validate the response media type and relevant fields before using the data.
+- Reuse contract assertions and keep builders free of I/O.
+- Select existing data dynamically and modify only resources created by the test.
+- Register cleanup in a fixture and verify the cleanup response.
+- Keep credentials, tokens and personal data out of logs, attachments and traces.
 
 ### Comments
 

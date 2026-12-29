@@ -9,5 +9,8 @@
 !playwright.config.ts
 !tsconfig.json
 
+# Framework modules
+!lib/**/*.ts
+
 # Automated tests
 !tests/**/*.ts

@@ -12,6 +12,7 @@ RUN npm ci --include=dev \
     && npm cache clean --force
 
 COPY playwright.config.ts tsconfig.json ./
+COPY lib/ ./lib/
 COPY tests/ ./tests/
 
 RUN chown node:node /app

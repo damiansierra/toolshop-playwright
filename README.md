@@ -15,6 +15,16 @@ using Playwright and TypeScript.
 - Integrate automated testing into continuous integration pipelines.
 - Provide actionable test reports for failure analysis.
 
+## Current Test Coverage
+
+- **Products** — pagination, filtering by brand and a missing product (404).
+- **Authentication** — login, bearer token use, invalid credentials and anonymous access.
+- **Carts** — create a temporary cart, add a product, update its quantity and delete the cart.
+- **UI** — navigate from the home page to the login page in three browsers.
+
+The suite runs seven API tests and one UI scenario per browser.
+The public environment is shared. Each cart test cleans up its own cart.
+
 ## Technology Stack
 
 | Category                | Technology                         | Status      |
@@ -50,123 +60,117 @@ npm --version
 
 ## Installation
 
-Clone the repository:
+Run these commands in Bash or Git Bash.
 
 ```bash
 git clone https://github.com/damiansierra/toolshop-playwright.git
 cd toolshop-playwright
-```
-
-Install project dependencies:
-
-```bash
 npm ci
 ```
 
-Install Playwright browsers for local test execution:
+Install browsers for local UI tests. API-only runs require no browser installation.
 
 ```bash
 npx playwright install
 ```
 
+## API Credentials
+
+The successful login test reads `TOOLSHOP_EMAIL` and `TOOLSHOP_PASSWORD`.
+Use the Jane Doe demo account from the
+[official account list](https://github.com/testsmith-io/practice-software-testing#default-accounts).
+Enter the values at the prompts in the same terminal you will use for testing.
+
+```bash
+read -r -p "Toolshop email: " TOOLSHOP_EMAIL
+read -r -s -p "Toolshop password: " TOOLSHOP_PASSWORD
+echo
+export TOOLSHOP_EMAIL TOOLSHOP_PASSWORD
+```
+
+The password prompt hides input. The project does not load a `.env` file.
+For CI, supply both variables through the runner's secret store.
+UI-only, product and cart runs do not require credentials.
+
+If the positive login returns 401, verify the account before retrying.
+Repeated failed logins can lock a shared account.
+
 ## Test Execution
 
-### Available Commands
+Run commands from the repository root.
 
-| Command                | Description                                  |
-| ---------------------- | -------------------------------------------- |
-| `npm test`             | Run all tests locally in headless mode       |
-| `npm run test:headed`  | Run tests with visible browsers              |
-| `npm run test:debug`   | Run tests in debug mode                      |
-| `npm run test:ui-mode` | Open Playwright UI Mode                      |
-| `npm run report`       | Open the latest HTML report                  |
-| `npm run docker:build` | Build the Docker image                       |
-| `npm run docker:test`  | Run Chromium tests in Docker with bind mounts |
+| Command                   | Description                                       |
+| ------------------------- | ------------------------------------------------- |
+| `npm test`                | Run API tests once and UI tests in three browsers |
+| `npm run test:api`        | Run the API suite without a browser               |
+| `npm run test:ui`         | Run UI tests in Chromium, Firefox and WebKit      |
+| `npm run test:headed`     | Run all tests with visible UI browsers            |
+| `npm run test:debug`      | Run tests in debug mode                           |
+| `npm run test:ui-mode`    | Open Playwright UI Mode                           |
+| `npm run report`          | Open the latest HTML report                       |
+| `npm run docker:build`    | Build the Docker image                            |
+| `npm run docker:test`     | Run Chromium UI tests in Docker                   |
+| `npm run docker:test:all` | Run API and Chromium UI tests in Docker           |
 
 ### Local Execution Examples
 
-Run tests in Chromium:
-
-```bash
-npm test -- --project=chromium
-```
-
-Run a specific test file:
-
-```bash
-npm test -- tests/home.spec.ts
-```
-
-Run tests matching a title:
-
-```bash
-npm test -- --grep "should navigate"
-```
-
-Run a specific test in headed mode using Chromium:
-
-```bash
-npm run test:headed -- --grep "should navigate" --project=chromium
-```
-
-List available tests without executing them:
+List tests without running them or select a project, file or title.
 
 ```bash
 npx playwright test --list
+npm test -- --project=chromium
+npm run test:api -- tests/api/products.spec.ts
+npm run test:ui -- tests/ui/home.spec.ts
+npm test -- --grep "should navigate"
+npm run test:headed -- --grep "should navigate" --project=chromium
 ```
 
 ### Docker Execution
 
-The Docker image uses Node.js 26 on Debian Slim and installs Chromium
-Headless Shell with its required system dependencies. Tests run as a
-non-root user.
-
-Ensure Docker is running before building the image:
+The image uses Node.js 26 on Debian Slim and Chromium Headless Shell.
+Tests run as a non-root user. Start Docker and build the image.
 
 ```bash
 npm run docker:build
 ```
 
-Run the Chromium test suite:
+Choose one command. The full run forwards both exported credentials to
+the container at runtime and runs eight tests. The default runs Chromium only.
 
 ```bash
 npm run docker:test
+npm run docker:test:all
 ```
 
-Run a specific test file:
+To select a specific UI test file, override the container command.
 
 ```bash
-npm run docker:test -- npm test -- --project=chromium tests/home.spec.ts
+npm run docker:test -- npm test -- --project=chromium tests/ui/home.spec.ts
 ```
 
-Open the HTML report on the host:
+Rebuild after changing `lib/`, tests, dependencies, configuration or the Dockerfile.
+Bind mounts preserve reports and failure artifacts on the host after container removal.
+The Docker workflow was verified on Windows with Docker Desktop using Linux containers.
+
+When finished with authenticated runs, clear the variables from your shell.
 
 ```bash
-npm run report
+unset TOOLSHOP_EMAIL TOOLSHOP_PASSWORD
 ```
-
-Rebuild the image after modifying tests, dependencies, configuration
-files or the Dockerfile.
-
-Reports and failure artifacts are persisted on the host through bind
-mounts and remain available after the container is removed.
-
-The Docker execution workflow has been validated on Windows with Docker
-Desktop using Linux containers.
 
 ## Code Quality
 
 The project uses [Biome](https://biomejs.dev/) for linting, formatting
 and import organization, together with TypeScript for static type checking.
 
-| Command                | Description                                       |
-| ---------------------- | ------------------------------------------------- |
-| `npm run lint`         | Run linting checks                                |
-| `npm run format`       | Apply formatting                                  |
-| `npm run check`        | Check linting, formatting and import organization |
-| `npm run check:fix`    | Apply formatting and safe automatic fixes         |
-| `npm run typecheck`    | Validate TypeScript types                         |
-| `npm run quality`      | Run all static quality checks                     |
+| Command             | Description                                       |
+| ------------------- | ------------------------------------------------- |
+| `npm run lint`      | Run linting checks                                |
+| `npm run format`    | Apply formatting                                  |
+| `npm run check`     | Check linting, formatting and import organization |
+| `npm run check:fix` | Apply formatting and safe automatic fixes         |
+| `npm run typecheck` | Validate TypeScript types                         |
+| `npm run quality`   | Run all static quality checks                     |
 
 Run static quality checks and the complete test suite before committing:
 
@@ -190,8 +194,9 @@ framework version.
 
 ## Test Configuration
 
-The current configuration supports parallel execution and different
-execution settings for local and CI environments.
+The `api` project runs `tests/api/` against https://api.practicesoftwaretesting.com.
+The browser projects run `tests/ui/` against https://practicesoftwaretesting.com.
+See the [API documentation](https://api.practicesoftwaretesting.com/api/documentation).
 
 | Setting              | Local      | CI         |
 | -------------------- | ---------- | ---------- |
@@ -207,18 +212,14 @@ a non-empty value.
 
 ## Reports and Failure Analysis
 
-Playwright generates an HTML report after test execution.
+Open the latest local or Docker report on the host with `npm run report`.
+Expand **Test Steps** for timings and **Attachments** for selected JSON evidence.
+Cart cleanup appears under **After Hooks** in the `cartId` fixture.
 
-```bash
-npm run report
-```
-
-| Artifact    | Collection Strategy |
-| ----------- | ------------------- |
-| HTML report | Always              |
-| Screenshot  | Only on failure     |
-| Trace       | Retain on failure   |
-| Video       | Disabled            |
+- Playwright generates an HTML report for each run.
+- UI screenshots are captured only on failure. Video is disabled.
+- Traces are retained on failure except in `auth.spec.ts`, where tracing is disabled.
+- Authentication tests do not attach credentials, tokens or response bodies.
 
 Generated artifacts are excluded from version control.
 
@@ -248,43 +249,19 @@ by default.
 
 ## Project Structure
 
-```text
-toolshop-playwright/
-├── docs/
-│   └── coding-standards.md
-├── tests/
-│   └── home.spec.ts
-├── .dockerignore
-├── .editorconfig
-├── .gitattributes
-├── .gitignore
-├── .npmrc
-├── biome.json
-├── Dockerfile
-├── package-lock.json
-├── package.json
-├── playwright.config.ts
-├── README.md
-├── ROADMAP.md
-└── tsconfig.json
-```
-
-## Current Test Coverage
-
-| Feature   | Scenario                                      |
-| --------- | --------------------------------------------- |
-| Home page | Navigate to the login page from the home page |
+- `lib/assertions/` — reusable response checks.
+- `lib/builders/` — request payload builders.
+- `lib/endpoints/` — HTTP operations for products, authentication and carts.
+- `lib/fixtures/` — API dependencies and temporary cart lifecycle.
+- `lib/models/` — TypeScript request and response contracts.
+- `tests/api/` and `tests/ui/` — API and browser scenarios.
+- `playwright.config.ts` — projects, base URLs, reporting and execution settings.
 
 ## Project Status
 
-**In development**
-
-- Completed: Stage 01 — Environment setup, Git and GitHub.
-- Completed: Stage 02 — Playwright and TypeScript initialization.
-- Completed: Stage 03 — Framework architecture and coding standards.
-- Completed: Stage 04 — Docker installation and fundamentals.
-- Completed: Stage 05 — Framework containerization.
-- Next: Stage 06 — Local Toolshop deployment with Docker Compose.
+**In development.** Stages 01–05 and 07 are complete. API automation
+was completed against the public application while Stage 06 was paused.
+Next, resume local Toolshop deployment with Docker Compose.
 
 ## Documentation
 
